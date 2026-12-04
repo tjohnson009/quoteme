@@ -11,7 +11,7 @@ async function getQuotes(req: Request, res: Response): Promise<void> {
 
         if (quotesError) {
             console.error('Error fetching quotes:', quotesError);
-            res.status(500).json({ error: `${quotesError.message}` });
+            res.status(500).json({ error: 'Failed to fetch quotes.' });
         }
 
         if (userSavedQuotes && userSavedQuotes.length > 0) {
@@ -46,7 +46,7 @@ async function getQuotes(req: Request, res: Response): Promise<void> {
 
         if (deletionError) {
             console.error(`Error deleting quote # ${deletedQuoteID}:`, deletionError);
-            res.status(500).json({ error: deletionError.message });
+            res.status(500).json({ error: 'Failed to delete quote.' });
             return; 
         } 
 
@@ -79,7 +79,8 @@ async function createQuote(req: Request, res: Response): Promise<void> {
         ).select(); 
         
         if (insertError) {
-            res.status(500).json({ "error": insertError });
+            console.error('Error creating quote:', insertError);
+            res.status(500).json({ error: 'Failed to create quote.' });
             return; 
         }
         
@@ -120,7 +121,7 @@ async function editQuote(req: Request, res: Response): Promise<void> {
 
         if (updateError) {
             console.error('Error updating quote:', updateError);
-            res.status(500).json({ error: updateError.message });
+            res.status(500).json({ error: 'Failed to edit quote.' });
             return; 
         } 
 
