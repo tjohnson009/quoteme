@@ -12,6 +12,7 @@ async function getQuotes(req: Request, res: Response): Promise<void> {
         if (quotesError) {
             console.error('Error fetching quotes:', quotesError);
             res.status(500).json({ error: 'Failed to fetch quotes.' });
+            return;
         }
 
         if (userSavedQuotes && userSavedQuotes.length > 0) {
